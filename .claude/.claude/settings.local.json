@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo clone:*)",
+      "Bash(git clone:*)",
+      "WebFetch(domain:x.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

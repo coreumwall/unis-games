@@ -1,0 +1,161 @@
+/* Unis.games - Pixel Art Background Styles */
+
+:root {
+  /* Primary Sky Colors */
+  --sky-top: #E8A4E8;
+  --sky-mid: #D490E8;
+  --mountain-purple: #9B7EC8;
+  --mountain-shadow: #7A5BA8;
+  
+  /* Landscape Colors */
+  --hill-bright: #7ED321;
+  --grass-mid: #5FB829;
+  --grass-dark: #4A9D1F;
+  --accent-yellow-green: #A8E61D;
+  
+  /* Cloud Colors */
+  --cloud-pink: #FFB3E6;
+  --cloud-yellow: #FFE4A1;
+  --cloud-white: #FFF5E6;
+  
+  /* UI Overlay Colors */
+  --overlay-dark: rgba(26, 15, 46, 0.9);
+  --overlay-light: rgba(255, 255, 255, 0.1);
+  --glass-effect: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Background Implementation */
+.unis-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: url('/assets/background/pixel-landscape.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  image-rendering: pixelated; /* Preserves pixel art style */
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Animated Parallax Layers */
+.parallax-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.parallax-layer {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.parallax-sky {
+  background: linear-gradient(
+    to bottom,
+    var(--sky-top) 0%,
+    var(--sky-mid) 50%,
+    var(--mountain-purple) 100%
+  );
+  animation: float 20s ease-in-out infinite;
+}
+
+.parallax-mountains {
+  background-image: url('/assets/background/mountains.png');
+  transform: translateZ(-1px) scale(1.1);
+}
+
+.parallax-hills {
+  background-image: url('/assets/background/hills.png');
+  transform: translateZ(-0.5px) scale(1.05);
+}
+
+/* Glassmorphism Content Container */
+.content-glass {
+  background: var(--overlay-dark);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--overlay-light);
+  border-radius: 16px;
+  box-shadow: 
+    0 8px 32px 0 rgba(149, 126, 200, 0.3),
+    inset 0 0 0 1px var(--glass-effect);
+}
+
+/* Responsive Background Adjustments */
+@media (max-width: 768px) {
+  .unis-background {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+@media (min-width: 1920px) {
+  .unis-background {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: var(--sky-mid);
+  }
+}
+
+/* Animation Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Pixel Art Scaling Options */
+.pixel-perfect {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.pixel-smooth {
+  image-rendering: auto;
+  image-rendering: smooth;
+  image-rendering: high-quality;
+}
+
+/* Day/Night Cycle Effect (Optional) */
+.unis-background.night-mode {
+  filter: brightness(0.6) hue-rotate(30deg) saturate(0.8);
+}
+
+.unis-background.sunset-mode {
+  filter: brightness(0.9) hue-rotate(-20deg) saturate(1.2);
+}
+
+/* Loading State Background */
+.unis-background.loading {
+  background: linear-gradient(
+    135deg,
+    var(--mountain-shadow) 0%,
+    var(--sky-mid) 50%,
+    var(--cloud-pink) 100%
+  );
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
